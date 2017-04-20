@@ -127,9 +127,10 @@ Make the scripts executable
 
     chmod +x *
 
-# Adding custom configuration to the hello-world charm
-Normally, you would need to add some sort of configuration to your application. 
-Lets add a string option to your charm by adding it to the file "config.yaml"
+## Adding custom configuration to the hello-world charm
+Normally, you need to add some sort of configuration to your application/charm. This is covered in detail here: https://jujucharms.com/docs/2.1/charms-config
+ 
+For the hello-world charm, we will just have a string option in the file "config.yaml".
 
     options:
       message:
@@ -137,26 +138,36 @@ Lets add a string option to your charm by adding it to the file "config.yaml"
         default: "Hello World"
         description: "This is what a string option might look"
 
-Verify the charm
+We wont use our option "message" other than for display purposes.
+
+# Deploy the charm
+
+Verify that you made everything right with the charm
 
     charm proof hello-world
 
-Deploy
+Deploy the charm from your local repository directory.
 
     juju deploy ~/charms/hello-world --series xenial
 
-Watch the hello-world charm status
+Watch the hello-world charm status as it comes alive (can take a few seconds)
 
     juju status
 
-Test stop hello-world charm on unit 0
+Once its status is "active", lets play with your stop hook:
 
     juju run --unit hello-world/0 'hooks/stop'
 
-Test start hello-world on unit 0
+    juju status
+
+Then, test the start hook:
 
     juju run --unit hello-world/0 'hooks/start'
 
-Check the configs you added for the hello-world charm.
+    juju status
+
+You can also test to display the configs you added for the hello-world charm.
     
     juju config hello-world
+
+Congratulations! You have just finished the hello-world tutorial of building charms.
