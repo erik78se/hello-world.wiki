@@ -46,7 +46,7 @@ process easy. Add the package repo to your apt-source by issuing the following c
 You now have charm-tools installed.
 
 # Creating the hello-world charm.
-The charm name will be "hello-world" and will demonstrate 3 things:
+The charm name will be "hello-world" and will demonstrate a few things:
 
 1. Create the formal requirements files (meta information) of our hello-world charm.
 1. Implement four hooks that makes a charm useful: "install", "start", "stop", "config-changed"
