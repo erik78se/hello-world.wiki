@@ -3,6 +3,8 @@ This tutorial should get you started with the basics of developing a juju charm.
 There are some official documentation on Canonical homepage that takes you through a similar process,
 but personally I found it too heavy, this tutorial hopefully constitutes the really minimal to get started.
 
+All files and code in this tutorial can be found in this repo. 
+
 The hello-world juju performs the following:
 
 * Installs a package
@@ -23,7 +25,7 @@ I will assume you have a running instance of juju on your local host. If you nee
 
 Verify that juju is operational by running:
 
-`juju status`
+    juju status
 
 If nothing goes wrong, you are all set up OK.
 
@@ -31,11 +33,9 @@ If nothing goes wrong, you are all set up OK.
 Even though you might succeed building a charm "manually" the **charm-tools** are essential to make the build
 process easy. Add the package repo to your apt-source by issuing the following commands:
 
-`sudo add-apt-repository ppa:juju/stable`
-
-`sudo apt-get update`
-
-`sudo apt-get install charm-tools`
+    sudo add-apt-repository ppa:juju/stable
+    sudo apt-get update
+    sudo apt-get install charm-tools
 
 You now have charm-tools installed.
 
@@ -43,80 +43,93 @@ You now have charm-tools installed.
 The charm name will be "hello-world" and will demonstrate 3 things:
 
 1. Create the formal requirements files (meta information) of our hello-world charm.
-2. Implement four hooks that makes a charm useful: "install", "start", "stop", "config-changed"
-3. Verify (proof) the hello-world charm.
-4. Deploy the hello-world charm.
-5. Remove the hello-world charm.
+1. Implement four hooks that makes a charm useful: "install", "start", "stop", "config-changed"
+1. Verify (proof) the hello-world charm.
+1. Deploy the hello-world charm.
+1. Remove the hello-world charm.
 
 Lets create some working directories and use charm-tools to start the development.
 
-mkdir -p juju/charms
-cd juju/charms
-charm-create hello-world
+    mkdir -p juju/charms
+    cd juju/charms
+    charm-create hello-world
 
-A new directory named "hello-world" is created which contrains the skeleton for our charm.
+A new directory named "hello-world" is created which contains the skeleton for our charm.
 Lets fill in some metadata for our charm to make it compliant with a good charm.
 
-# Edit README and copyright
-cd hello-world
-mv README.ex README
-vi README
-vi copyright
+# Edit the files README and copyright
 
+    cd hello-world
+    mv README.ex README
+    nano README
+    nano copyright
+`
 # Edit metadata.yaml to look something like this
 
-name: hello-world
-summary: The hello-world charm
-maintainer: erik_lonroth <erik.lonroth@gmail.com>
-description: |
-  This is the hello-world charm.
-tags:
-  - misc
+    name: hello-world
+    summary: The hello-world charm
+    maintainer: erik_lonroth <erik.lonroth@gmail.com>
+    description: |
+      This is the hello-world charm.
+    tags:
+      - misc
 
 
-# Implement the hooks
-The hooks we are about to create are:
+# Implement the hooks (scripts)
+The hook scripts we are about to create are:
 
-install - like packages and code etc. Perhaps also run ansible commands that installs your stuff.
-start - for when the application needs to be started.
-stop - for stopping it again.
-config-changed - is run when configuration of a charm has been altered.
+**install** - is run for you to install packages and code etc.
 
-Inside the "juju/charms/hello-world" directory, create the hooks dir and create the files.
+**start** - is run when the application/charm is started.
 
-mkdir hooks
-cd hooks
-touch install start stop config-changed
+**stop** - is run when stopping the application/charm.
 
-## The config-changed hook code
-#!/bin/bash
-set -e
-juju-log "config-changed hook was run"
+**config-changed** - is run when configuration of a charm has been altered.
 
-## The install hook code
-#!/bin/bash
-set -e
-status-set maintenance "Installing zip package."
-sudo apt -y install zip
-juju-log "Installed zip"
+You need to create the hooks dir and create the files inside the "juju/charms/hello-world" directory:
 
-## The start hook code
-#!/bin/bash
-set -e
-status-set active "Started hello-world"
+    mkdir hooks
+    cd hooks
+    touch install start stop config-changed
 
-## The stop hook code
-#!/bin/bash
-status-set maintenance "Stopped for maintenance"
+
+You should create the **install** hook code as follows:
+
+    #!/bin/bash
+    set -e
+    status-set maintenance "Installing zip package."
+    sudo apt -y install zip
+    juju-log "Installed zip"
+
+You should create the **start** hook code as follows:
+
+    #!/bin/bash
+    set -e
+    status-set active "Started hello-world"
+
+You should create the **stop** hook code as follows:
+
+    #!/bin/bash
+    status-set maintenance "Stopped for maintenance"
+
+You should create the **config-changed** hook code as follows:
+
+    #!/bin/bash
+    set -e
+    juju-log "config-changed hook was run"
 
 Make the scripts executable
-chmod +x *
 
-# Verify the charm
-charm proof hello-world
+    chmod +x *
 
-# Deploy
-juju deploy ~/charms/hello-world --series xenial
+Verify the charm
 
-# Watch it start
-juju status
+    charm proof hello-world
+
+Deploy
+
+    juju deploy ~/charms/hello-world --series xenial
+
+Watch it start
+
+    juju status
