@@ -9,19 +9,20 @@ The hello-world juju performs the following:
 * Implements the hooks "install", "start", "stop", "config-changed".
 * Contains all the required meta-data to make it a valid charm.
 
-Lets start with going through the prerequisites for this tutorial.
-
 All files and code in this tutorial can be found here: https://github.com/erik78se/juju/tree/master/charms/hello-world
 
-# Ubuntu, charm-tools & juju
-The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
+Now, you should start with the prerequisites for this tutorial.
 
-We are going to make use of the "charm-tools" package to help us through the charm build process.
+# Prerequisites for this tutorial
 
-The juju version is juju-2.0. If you run on earlier versions, you might experience problems
-deploying the hello-world charm from a "local repository".
+* The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
+* We will make use of the "charm-tools" package to help us through the charm build process.
+* juju version is juju-2.0. If you run on earlier versions, you might need to
+deploy the hello-world charm from a "local repository" a bit different than stated in this tutorial.
 
-I will assume you have a running instance of juju on your local host. If you need to install juju, follow this guide: https://jujucharms.com/docs/2.0/getting-started
+The next step is to verify the juju installation.
+
+# Check your juju installation
 
 Verify that juju is operational by running:
 
@@ -29,7 +30,11 @@ Verify that juju is operational by running:
 
 If nothing goes wrong, you are all set up OK.
 
-# Get the latest version of "charm-tools".
+If you fail here, follow this guide to install juju properly : https://jujucharms.com/docs/2.0/getting-started
+
+Next step is to get charm-tools setup.
+
+# Install latest version of "charm-tools".
 Even though you might succeed building a charm "manually" the **charm-tools** are essential to make the build
 process easy. Add the package repo to your apt-source by issuing the following commands:
 
