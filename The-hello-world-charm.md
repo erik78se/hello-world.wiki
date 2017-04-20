@@ -7,6 +7,7 @@ The hello-world juju performs the following:
 
 * Installs a package
 * Implements the hooks "install", "start", "stop", "config-changed".
+* Shows how to add custom configuration to a charm (config.yaml)
 * Contains all the required meta-data to make it a valid charm.
 
 All files and code in this tutorial can be found here: https://github.com/erik78se/juju/tree/master/charms/hello-world
@@ -17,7 +18,7 @@ Now, you should start with the prerequisites for this tutorial.
 
 * The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
 * We will make use of the "charm-tools" package to help us through the charm build process.
-* juju version is juju-2.0. If you run on earlier versions, you might need to
+* juju version is juju-2.X. If you run on earlier versions, you might need to
 deploy the hello-world charm from a "local repository" a bit different than stated in this tutorial.
 
 The next step is to verify the juju installation.
@@ -79,7 +80,6 @@ Lets fill in some metadata for our charm to make it compliant with a good charm.
     tags:
       - misc
 
-
 # Implement the hooks (scripts)
 The hook scripts we are about to create are:
 
@@ -127,6 +127,16 @@ Make the scripts executable
 
     chmod +x *
 
+# Adding custom configuration to the hello-world charm
+Normally, you would need to add some sort of configuration to your application. 
+Lets add a string option to your charm by adding it to the file "config.yaml"
+
+    options:
+      message:
+        type: string
+        default: "Hello World"
+        description: "This is what a string option might look"
+
 Verify the charm
 
     charm proof hello-world
@@ -141,7 +151,9 @@ Watch it start
 
 Test start and stop
 
-With juju, you can test start, stop hooks once its deployed with something like this.
-
     juju run --unit hello-world/0 'hooks/start'
     juju run --unit hello-world/0 'hooks/stop'
+
+Check the configs for the charm
+    
+    juju config hello-world
