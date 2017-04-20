@@ -13,15 +13,17 @@ Lets start with going through the prerequisites for this tutorial.
 
 # Ubuntu, charm-tools & juju
 The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
-The reason is that we are going to make use of the "charm-tools" package to help us
-through the charm build process. 
 
-The version of juju is juju-2.0. If you run on earlier versions, you might experience problems
+We are going to make use of the "charm-tools" package to help us through the charm build process.
+
+The juju version is juju-2.0. If you run on earlier versions, you might experience problems
 deploying the hello-world charm from a "local repository".
 
-I will assume you have a running instance of juju on your local host. Verify that its operational by running:
+I will assume you have a running instance of juju on your local host. If you need to install juju locally, follow this guide: https://jujucharms.com/docs/2.0/getting-started
 
-juju status.
+Verify that juju is operational by running:
+
+```juju status.```
 
 If nothing goes wrong, you are all set up OK.
 
