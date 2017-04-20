@@ -32,7 +32,9 @@ Even though you might succeed building a charm "manually" the **charm-tools** ar
 process easy. Add the package repo to your apt-source by issuing the following commands:
 
 `sudo add-apt-repository ppa:juju/stable`
+
 `sudo apt-get update`
+
 `sudo apt-get install charm-tools`
 
 You now have charm-tools installed.
