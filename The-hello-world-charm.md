@@ -1,12 +1,15 @@
-In this tutorial, you will learn how to get started with the basics of developing a juju charm.
+This tutorial should get you started with the basics of developing a juju charm.
+
 There are some official documentation on Canonical homepage that takes you through a similar process,
-but personally I found it too heavy, so I decided to make my own tutorial covering a really minimal
-case to get started. 
+but personally I found it too heavy, this tutorial hopefully constitutes the really minimal to get started.
 
-This juju charm will install a package, implement the hooks "install", "start", "stop", "config-changed".
-These hooks are the bare minimum a charm needs to implement to be useful in a getting started context.
+The hello-world juju performs the following:
 
-Lets go through the prerequisistes for this tutorial.
+* Installs a package
+* Implements the hooks "install", "start", "stop", "config-changed".
+* Contains all the required meta-data to make it a valid charm.
+
+Lets start with going through the prerequisites for this tutorial.
 
 # Ubuntu, charm-tools & juju
 The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
