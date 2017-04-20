@@ -80,6 +80,21 @@ Lets fill in some metadata for our charm to make it compliant with a good charm.
     tags:
       - misc
 
+# Add a custom service configuration option
+Normally, you need to add some sort of configuration to your application/charm. This is covered in detail here: https://jujucharms.com/docs/2.1/charms-config
+ 
+For the hello-world charm, we will have a string option in the file "config.yaml".
+
+    options:
+      message:
+        type: string
+        default: "Hello World"
+        description: "This is what a string option might look"
+
+We shall use our option named "message" to display our message when our hook start is called.
+
+Lets implement our hooks.
+
 # Implement the hooks (scripts)
 The hook scripts we are about to create are:
 
@@ -97,7 +112,6 @@ You need to create the hooks dir and create the files inside the "juju/charms/he
     cd hooks
     touch install start stop config-changed
 
-
 You should create the **install** hook code as follows:
 
     #!/bin/bash
@@ -106,11 +120,13 @@ You should create the **install** hook code as follows:
     sudo apt -y install zip
     juju-log "Installed zip"
 
-You should create the **start** hook code as follows:
+You should create the **start** hook code as follows.
+Note how we use 'config-get' to access a service configuration option for our message.
 
     #!/bin/bash
     set -e
-    status-set active "Started hello-world"
+    MESSAGE=$(config-get message)
+    status-set active "Started with message: $MESSAGE"
 
 You should create the **stop** hook code as follows:
 
@@ -127,18 +143,7 @@ Make the scripts executable
 
     chmod +x *
 
-## Adding custom configuration to the hello-world charm
-Normally, you need to add some sort of configuration to your application/charm. This is covered in detail here: https://jujucharms.com/docs/2.1/charms-config
- 
-For the hello-world charm, we will just have a string option in the file "config.yaml".
 
-    options:
-      message:
-        type: string
-        default: "Hello World"
-        description: "This is what a string option might look"
-
-We wont use our option "message" other than for display purposes.
 
 # Deploy the charm
 
