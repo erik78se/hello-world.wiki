@@ -145,15 +145,18 @@ Deploy
 
     juju deploy ~/charms/hello-world --series xenial
 
-Watch it start
+Watch the hello-world charm status
 
     juju status
 
-Test start and stop
+Test stop hello-world charm on unit 0
 
-    juju run --unit hello-world/0 'hooks/start'
     juju run --unit hello-world/0 'hooks/stop'
 
-Check the configs for the charm
+Test start hello-world on unit 0
+
+    juju run --unit hello-world/0 'hooks/start'
+
+Check the configs you added for the hello-world charm.
     
     juju config hello-world
