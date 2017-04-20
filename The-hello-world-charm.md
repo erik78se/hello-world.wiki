@@ -138,3 +138,10 @@ Deploy
 Watch it start
 
     juju status
+
+Test start and stop
+
+With juju, you can test start, stop hooks once its deployed with something like this.
+
+    juju run --unit hello-world/0 'hooks/start'
+    juju run --unit hello-world/0 'hooks/stop'
