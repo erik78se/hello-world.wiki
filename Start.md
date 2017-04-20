@@ -1,3 +1,0 @@
-# Juju tutorials
-
-## Getting started
