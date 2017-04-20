@@ -23,17 +23,17 @@ I will assume you have a running instance of juju on your local host. If you nee
 
 Verify that juju is operational by running:
 
-```juju status.```
+`juju status`
 
 If nothing goes wrong, you are all set up OK.
 
 # Get the latest version of "charm-tools".
-Even though you might succeed building a charm "manually" charm-tools are essential to make the build
+Even though you might succeed building a charm "manually" the **charm-tools** are essential to make the build
 process easy. Add the package repo to your apt-source by issuing the following commands:
 
-sudo add-apt-repository ppa:juju/stable
-sudo apt-get update
-sudo apt-get install charm-tools
+`sudo add-apt-repository ppa:juju/stable`
+`sudo apt-get update`
+`sudo apt-get install charm-tools`
 
 You now have charm-tools installed.
 
