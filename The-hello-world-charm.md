@@ -3,8 +3,6 @@ This tutorial should get you started with the basics of developing a juju charm.
 There are some official documentation on Canonical homepage that takes you through a similar process,
 but personally I found it too heavy, this tutorial hopefully constitutes the really minimal to get started.
 
-All files and code in this tutorial can be found in this repo. 
-
 The hello-world juju performs the following:
 
 * Installs a package
@@ -12,6 +10,8 @@ The hello-world juju performs the following:
 * Contains all the required meta-data to make it a valid charm.
 
 Lets start with going through the prerequisites for this tutorial.
+
+All files and code in this tutorial can be found here: https://github.com/erik78se/juju/tree/master/charms/hello-world
 
 # Ubuntu, charm-tools & juju
 The tutorial is performed on a Ubuntu 16.04.1 LTS 64 bit operating system.
