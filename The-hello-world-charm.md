@@ -19,7 +19,7 @@ We are going to make use of the "charm-tools" package to help us through the cha
 The juju version is juju-2.0. If you run on earlier versions, you might experience problems
 deploying the hello-world charm from a "local repository".
 
-I will assume you have a running instance of juju on your local host. If you need to install juju locally, follow this guide: https://jujucharms.com/docs/2.0/getting-started
+I will assume you have a running instance of juju on your local host. If you need to install juju, follow this guide: https://jujucharms.com/docs/2.0/getting-started
 
 Verify that juju is operational by running:
 
