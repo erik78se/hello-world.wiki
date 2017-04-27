@@ -70,7 +70,7 @@ Lets fill in some metadata for our charm to make it compliant with a good charm.
     nano README
     nano copyright
 `
-# Edit metadata.yaml to look something like this
+# Edit metadata.yaml to look like this
 
     name: hello-world
     summary: The hello-world charm
@@ -83,7 +83,7 @@ Lets fill in some metadata for our charm to make it compliant with a good charm.
 # Add a custom service configuration option
 Normally, you need to add some sort of configuration to your application/charm. This is covered in detail here: https://jujucharms.com/docs/2.1/charms-config
  
-For the hello-world charm, we will have a string option in the file "config.yaml".
+For the hello-world charm, we will have a string option in the file "config.yaml". The contents should be like this.
 
     options:
       message:
