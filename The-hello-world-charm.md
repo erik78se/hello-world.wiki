@@ -153,7 +153,7 @@ Verify that you made everything right with the charm
 
 Deploy the charm from your local repository directory.
 
-    juju deploy ~/charms/hello-world --series xenial
+    juju deploy ~/juju/charms/hello-world --series xenial
 
 Watch the hello-world charm status as it comes alive (can take a few seconds)
 
