@@ -12,8 +12,6 @@ The hello-world juju performs the following:
 * Shows how to add custom configuration to a charm (config.yaml)
 * Contains all the required meta-data to make it a valid charm.
 
-All files and code in this tutorial can be found here: https://github.com/erik78se/juju/tree/master/charms/hello-world
-
 Now, you should start with the prerequisites for this tutorial.
 
 # Prerequisites for this tutorial
