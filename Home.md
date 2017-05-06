@@ -145,11 +145,11 @@ Make the scripts executable
 
 
 
-# Deploy the charm
+# Build the charm
 
 Verify that you made everything right with the charm
 
-    charm proof hello-world
+    charm build hello-world
 
 Deploy the charm from your local repository directory.
 
@@ -175,4 +175,7 @@ You can also test to display the configs you added for the hello-world charm.
     
     juju config hello-world
 
+
 Congratulations! You have just finished the hello-world tutorial of building charms.
+
+Now you should move on to learn the "reactive" way of doing this very same thing. For this, I've created the hello-world-reactive tutorial.
